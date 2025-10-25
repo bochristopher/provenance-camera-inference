@@ -1,0 +1,22 @@
+FROM node:20-slim
+
+WORKDIR /app
+
+# Create directories
+RUN mkdir -p /app/data /app/images /app/node_core
+
+# Copy package files
+COPY node_core/package*.json /app/node_core/
+
+# Install dependencies
+WORKDIR /app/node_core
+RUN npm install --production
+
+WORKDIR /app
+
+# Copy application code
+COPY node_core /app/node_core
+
+EXPOSE 8080
+
+CMD ["node", "node_core/server.js"]

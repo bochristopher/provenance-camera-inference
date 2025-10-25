@@ -1,0 +1,22 @@
+{
+  "name": "provenance-camera-inference",
+  "version": "1.0.0",
+  "description": "Tamper-evident computer vision pipeline with cryptographic provenance",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "verify": "node verify.js"
+  },
+  "keywords": [
+    "provenance",
+    "edge-ai",
+    "yolo",
+    "jetson",
+    "cryptography"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "tweetnacl": "^1.0.3"
+  }
+}

@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  provenance:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: provenance-node
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./node_core:/app/node_core
+      - ./data:/app/data
+      - ./images:/app/images
+    working_dir: /app
+    command: node node_core/server.js
+    restart: unless-stopped
+
+  inference:
+    image: nvcr.io/nvidia/l4t-ml:r36.3.0-py3
+    container_name: provenance-inference
+    runtime: nvidia
+    volumes:
+      - ./python_core:/app/python_core
+      - ./images:/app/images
+      - /dev:/dev
+    privileged: true
+    working_dir: /app
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      bash -c "
+        pip install --no-cache-dir -r python_core/requirements.txt &&
+        python3 python_core/infer_yolo.py --usb --imgsz 640
+      "
+    restart: unless-stopped
